@@ -1218,7 +1218,7 @@ function Form(host, o) {
     var cb = el('div', 'wx-cta-bar', '<button class="wx-go" type="button"><span>' + esc(T.go) + '</span></button>'); D.body.appendChild(cb); D.body.classList.add('has-cta'); $('button', cb).onclick = go;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { cb.classList.toggle('hide', es[0].isIntersecting); }, { threshold: .6 }).observe(mainGo);
   }
-  return { focus: function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { inp.focus(); }, 500); }, resize: pk.resize };
+  return { focus: function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { inp.focus(); }, 500); }, resize: pk.resize, go: go, box: box };
 }
 
 /* ---------- share ---------- */
@@ -1317,6 +1317,12 @@ function viewWish() {
     };
     gate.addEventListener('click', open);
     form = Form(B, { title: esc(T.own), sub: esc(tr(T.owns)), prefill: ls('wx_name') });
+    /* once the form is on screen, the bar's button becomes "Create my wish" and does it; until then it scrolls to the form */
+    var mk = $('.b-make'), mkT = mk && $('span', mk), inForm = false;
+    if (mk) {
+      mk.onclick = function () { if (inForm) form.go(); else form.focus(); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inForm = es[0].isIntersecting; mkT.textContent = inForm ? T.go : T.barmake; }, { threshold: .15 }).observe(form.box);
+    }
   }
   How(B);
 }

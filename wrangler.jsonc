@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newyear-wish-2027",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The Worker runs first only for the home page and the sitemap; every other file is served straight from the asset store.
+    "run_worker_first": ["/", "/sitemap.xml"]
+  }
+}

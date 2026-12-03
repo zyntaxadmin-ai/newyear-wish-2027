@@ -1352,7 +1352,7 @@ function viewWish() {
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inForm = es[0].isIntersecting; mkT.textContent = inForm ? T.go : T.barmake; }, { threshold: .15 }).observe(form.box);
     }
   }
-  How(B);
+  How(creator ? Cc : B); /* always below the animation picker */
 }
 
 function langUI() {

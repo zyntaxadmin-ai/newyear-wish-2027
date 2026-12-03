@@ -64,6 +64,8 @@ svg{width:20px;height:20px;flex:none}
 .wx-ad{text-align:center;margin:14px auto;max-width:1080px;padding:0 20px;overflow:hidden}
 .wx-ad:empty{display:none}
 .wx-ad .widget{margin:0 auto}
+.wx-ad.wx-ad-pick{grid-column:1/-1;max-width:none;padding:0;margin:0}
+.wx-ad-pick iframe{display:block;margin:0 auto}
 .wx-ad img,.wx-ad iframe,.wx-ad ins,.wx-ad video{max-width:100%}
 .wx-ad iframe{margin:0 auto}
 .wx-ad h2,.wx-ad h3,.wx-ad .title{display:none}
@@ -340,7 +342,7 @@ var WISHCFG={platform:'static',year:2027,home:location.origin+'/',single:false,i
 <div id="wx-app-a">&#160;</div>
 <div class="wx-ad" id="wx-ad-mid"><script>atOptions = { 'key' : '6098549e06df32eeea0ff5d8642def39', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bicea.org/22/6098549e06df32eeea0ff5d8642def39"></script></div>
 <div class="wx-wrap" id="wx-app-b">&#160;</div>
-<div class="wx-ad" id="wx-ad-mid2"></div>
+<div class="wx-ad wx-ad-pick" id="wx-ad-pick"><script>atOptions = { 'key' : 'e19ea652026dd8e78ec0b627d2642464', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };</script><script data-cfasync="false" src="https://bicea.org/22/e19ea652026dd8e78ec0b627d2642464"></script></div>
 <div class="wx-wrap" id="wx-app-c">&#160;</div>
 <article class="wx-post" id="wx-post"></article>
 <div class="wx-ad" id="wx-ad-bottom"><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/95b8948610b5cf7cf325811543f7bc3e"></script><div id="container-95b8948610b5cf7cf325811543f7bc3e"></div></div>
@@ -1193,11 +1195,13 @@ function watch(node, on, off) {
 }
 
 /* ---------- animation picker with live mini previews ---------- */
+/* thin banner between the 2nd and 3rd row of tiles (the ad box is written once in the page, then moved here) */
+function pickAd(grid) { var ad = D.getElementById('wx-ad-pick'); if (ad && !ad.getAttribute('data-moved')) { ad.setAttribute('data-moved', '1'); grid.appendChild(ad); } }
 function Picker(host, onPick) {
   var grid = el('div', 'wx-grid'); host.appendChild(grid); var cards = [];
   ANIM_IDS.forEach(function (id, i) {
     var A = ANIM[id], c = el('button', 'wx-pc th-' + A.theme + (A.ownYear ? ' own-year' : '') + (i === S.a ? ' sel' : ''), '<span class="wx-pc-t"><canvas></canvas><span class="wx-pc-y">' + YEAR + '</span><span class="wx-pc-ok">' + IC.ck + '</span></span><span class="wx-pc-l">' + esc(anName(i)) + '</span>');
-    c.type = 'button'; c.setAttribute('aria-pressed', i === S.a ? 'true' : 'false'); grid.appendChild(c); cards.push(c); var eng = null, loopT = 0;
+    c.type = 'button'; c.setAttribute('aria-pressed', i === S.a ? 'true' : 'false'); grid.appendChild(c); cards.push(c); if (i === 5) pickAd(grid); var eng = null, loopT = 0;
     watch(c, function () {
       if (!eng) { eng = new Engine($('canvas', c), { id: id, small: true, year: YEAR }); if (A.reveal > 1.5) eng.t = A.reveal + .9; } /* start on the finished picture, not the build-up */
       eng.start(); if (A.reveal > 1.5) { clearInterval(loopT); loopT = setInterval(function () { eng.set(id); eng.t = A.reveal + .9; }, 7000); }

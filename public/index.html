@@ -67,6 +67,7 @@ svg{width:20px;height:20px;flex:none}
 .wx-ad:empty{display:none}
 .wx-ad .widget{margin:0 auto}
 .wx-ad.wx-ad-pick{grid-column:1/-1;max-width:none;padding:0;margin:0}
+.wx-ad.wx-ad-name{max-width:none;padding:0;margin:16px 0 0}
 .wx-ad-pick iframe{display:block;margin:0 auto}
 .wx-ad img,.wx-ad iframe,.wx-ad ins,.wx-ad video{max-width:100%}
 .wx-ad iframe{margin:0 auto}
@@ -345,6 +346,7 @@ var WISHCFG={platform:'static',year:2027,home:location.origin+'/',single:false,i
 <div class="wx-ad" id="wx-ad-mid"><script>atOptions = { 'key' : '6098549e06df32eeea0ff5d8642def39', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bicea.org/22/6098549e06df32eeea0ff5d8642def39"></script></div>
 <div class="wx-wrap" id="wx-app-b">&#160;</div>
 <div class="wx-ad wx-ad-pick" id="wx-ad-pick"><script>atOptions = { 'key' : 'e19ea652026dd8e78ec0b627d2642464', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };</script><script data-cfasync="false" src="https://bicea.org/22/e19ea652026dd8e78ec0b627d2642464"></script></div>
+<div class="wx-ad wx-ad-name" id="wx-ad-name"><script>atOptions = { 'key' : 'e19ea652026dd8e78ec0b627d2642464', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };</script><script data-cfasync="false" src="https://bicea.org/22/e19ea652026dd8e78ec0b627d2642464"></script></div>
 <div class="wx-wrap" id="wx-app-c">&#160;</div>
 <article class="wx-post" id="wx-post"></article>
 <div class="wx-ad" id="wx-ad-bottom"><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/95b8948610b5cf7cf325811543f7bc3e"></script><div id="container-95b8948610b5cf7cf325811543f7bc3e"></div></div>
@@ -1222,7 +1224,11 @@ function Form(host, o) {
     '<div class="wx-lbl"><b>2</b><span>' + esc(T.s2) + '</span></div><div class="wx-pk"></div>' +
     '<div class="wx-lbl"><b>3</b><span>' + esc(T.s3) + '</span></div><div class="wx-chips"></div>' +
     '<button class="wx-go" type="button"><span>' + esc(T.go) + '</span></button>');
-  host.appendChild(box); var inp = $('input', box), err = $('.wx-err', box);
+  host.appendChild(box);
+  /* thin banner under the name box, above step 2 (the ad box is written once in the page, then moved here) */
+  var nameAd = D.getElementById('wx-ad-name'), nameErr = $('.wx-err', box);
+  if (nameAd && nameErr && !nameAd.getAttribute('data-moved')) { nameAd.setAttribute('data-moved', '1'); nameErr.parentNode.insertBefore(nameAd, nameErr.nextSibling); }
+  var inp = $('input', box), err = $('.wx-err', box);
   inp.value = o.prefill || ''; if (o.prefill && !S.name) S.name = cleanName(o.prefill);
   inp.addEventListener('input', function () { S.name = cleanName(inp.value); err.hidden = true; box.classList.remove('bad'); if (o.change) o.change('name'); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
